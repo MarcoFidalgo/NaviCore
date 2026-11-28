@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:19
+    container_name: navicore-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: navicore
+      POSTGRES_USER: navicore
+      POSTGRES_PASSWORD: navicore_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - navicore_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U navicore -d navicore"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  navicore_data:
