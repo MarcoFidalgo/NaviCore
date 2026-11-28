@@ -1,16 +1,10 @@
-\# NaviCore
+<h1>NaviCore</h1>
 
 
 
-NaviCore is a demonstration project for port
+NaviCore is a demonstration project for port operations management.
 
-operations management.
-
-
-
-\## Technologies
-
-
+<h3>Technologies</h3>
 
 \- Kotlin
 
@@ -24,11 +18,7 @@ operations management.
 
 \- Docker
 
-
-
-\## Features
-
-
+<h3>Features</h3>
 
 \- Vessel management
 
@@ -40,15 +30,9 @@ operations management.
 
 \- REST API
 
+<h3>Project status</h3>
 
-
-\## Project status
-
-
-
-Under development.
-
-
+<b>Under development.</b>
 
 This is an independent demonstration project.
 
