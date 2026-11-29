@@ -6,4 +6,5 @@ import java.util.*
 
 interface PortCallRepository : JpaRepository<PortCall, UUID> {
     fun findAllByShip_Id(shipId: UUID): List<PortCall>
+    fun existsByShip_Id(shipId: UUID): Boolean
 }
