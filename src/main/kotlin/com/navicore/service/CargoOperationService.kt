@@ -80,8 +80,14 @@ class CargoOperationService(
         request: UpdateOperationStatusRequest
     ): OperationResponse {
 
-        val operation = operationRepository.findById(id)
-            .orElseThrow { NoSuchElementException("Could not find operation with id $id") }
+//        Version Without LOCK
+//        val operation = operationRepository.findById(id)
+//            .orElseThrow { NoSuchElementException("Could not find operation with id $id") }
+
+//        Version With Lock
+        val operation = operationRepository.findByIdForUpdate(id)
+            ?: throw NoSuchElementException("Could not find operation with id $id")
+
 
         val previousStatus = operation.status
         val newStatus = request.status
