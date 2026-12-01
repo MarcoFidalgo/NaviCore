@@ -1,6 +1,6 @@
 package com.navicore.exception
 
-import com.navicore.dto.ErrorResponse
+import com.navicore.dto.error.ErrorResponse
 import jakarta.servlet.http.HttpServletRequest
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity

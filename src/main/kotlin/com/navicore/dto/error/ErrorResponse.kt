@@ -1,4 +1,4 @@
-package com.navicore.dto
+package com.navicore.dto.error
 
 import java.time.LocalDateTime
 
