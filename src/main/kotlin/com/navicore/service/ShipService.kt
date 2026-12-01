@@ -2,6 +2,8 @@ package com.navicore.service
 
 import com.navicore.dto.ship.CreateShipRequest
 import com.navicore.dto.ship.ShipResponse
+import com.navicore.exception.ResourceConflictException
+import com.navicore.exception.ResourceNotFoundException
 import com.navicore.mapper.ShipMapper
 import com.navicore.repository.PortCallRepository
 import com.navicore.repository.ShipRepository
@@ -23,7 +25,7 @@ class ShipService(
     fun getById(id: UUID): ShipResponse {
         val ship = shipRepository.findById(id)
             .orElseThrow {
-                NoSuchElementException("Ship not found: $id")
+                ResourceNotFoundException("Ship not found: $id")
             }
         return ShipMapper.toResponse(ship)
     }
@@ -31,7 +33,7 @@ class ShipService(
     @Transactional
     fun create(request: CreateShipRequest): ShipResponse {
         if (shipRepository.existsByImo(request.imo)) {
-            throw NoSuchElementException("Imo already exists")
+            throw ResourceConflictException("Imo already exists")
         }
 
         val ship = ShipMapper.toEntity(request)
@@ -41,11 +43,12 @@ class ShipService(
     @Transactional
     fun delete(id: UUID) {
         if (!shipRepository.existsById(id)) {
-            throw NoSuchElementException("Ship with id $id does not exist")
-        } else if (portCallRepository.existsByShip_Id((id))) {
-            throw IllegalStateException("Cannot delete ship with existing por calls")
+            throw ResourceNotFoundException("Ship with id $id does not exist")
         }
 
+        if (portCallRepository.existsByShip_Id(id)) {
+            throw ResourceConflictException("Cannot delete ship with existing port calls")
+        }
 
         shipRepository.deleteById(id)
     }
