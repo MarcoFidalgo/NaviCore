@@ -1,6 +1,7 @@
 package com.navicore.repository
 
 import com.navicore.entity.CargoOperation
+import com.navicore.entity.OperationStatus
 import jakarta.persistence.LockModeType
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Lock
@@ -17,4 +18,6 @@ interface CargoOperationRepository : JpaRepository<CargoOperation, UUID> {
     fun findByIdForUpdate(
         @Param("id") id: UUID
     ): CargoOperation?
+
+    fun countByStatus(status: OperationStatus): Long
 }
